@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(defaults read *)",
+      "Bash(open /tmp/tapstop_chain.png)",
+      "Bash(sips -Z 400 /tmp/tapstop_chain2.png --out /tmp/tapstop_small.png)",
+      "Bash(open /tmp/tapstop_small.png)",
+      "Bash(xcodebuild -project TapStop.xcodeproj -scheme TapStop -sdk iphonesimulator -configuration Debug build)"
+    ]
+  }
+}
