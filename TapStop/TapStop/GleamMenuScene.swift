@@ -42,8 +42,8 @@ final class GleamMenuScene: SKScene {
         buildTopBar()
         buildTitle()
         buildMachineScroll()
-        buildConfigRow()
         buildStartButton()
+        buildConfigRow()
         buildBottomNav()
         refreshCoinLabel()
 
@@ -127,7 +127,7 @@ final class GleamMenuScene: SKScene {
     // MARK: - Title
 
     private func buildTitle() {
-        let titleY = size.height - VaultLayout.brandPt(120) - safeAreaInset.top
+        let titleY = size.height - VaultLayout.brandPt(120) - safeAreaInset.top + VaultLayout.brandPt(50)
 
         let title = SKLabelNode.brandLabel(text: "TapStop Slots", fontSize: 30, weight: .bold)
         title.position = CGPoint(x: size.width / 2, y: titleY)
@@ -381,9 +381,12 @@ final class GleamMenuScene: SKScene {
     // MARK: - Config row (rounds / difficulty / combo stake)
 
     private func buildConfigRow() {
-        let rowY  = size.height / 2 - VaultLayout.brandPt(130)
-        let btnW  = VaultLayout.brandPt(96)
         let btnH  = VaultLayout.brandPt(44)
+        // Anchor config row above the start button so it never overlaps
+        // on short/compat windows (iPad compatibility mode).
+        let startBtnTop = (startButton?.position.y ?? (size.height / 2)) + VaultLayout.brandPt(30)
+        let rowY  = startBtnTop + VaultLayout.brandPt(15) + btnH / 2
+        let btnW  = VaultLayout.brandPt(96)
         let gap   = VaultLayout.brandPt(8)
         let total = btnW * 3 + gap * 2
         let startX = (size.width - total) / 2 + btnW / 2
@@ -431,7 +434,7 @@ final class GleamMenuScene: SKScene {
     private func buildStartButton() {
         let btnW  = size.width - VaultLayout.brandPt(56)
         let btnH  = VaultLayout.brandPt(60)
-        let btnY  = VaultLayout.brandPt(100) + safeAreaInset.bottom + VaultLayout.brandPt(60)
+        let btnY  = VaultLayout.brandPt(100) + safeAreaInset.bottom + VaultLayout.brandPt(60) - VaultLayout.brandPt(50)
 
         startButton = MarqueeButton(
             title: "SPIN IT!",
